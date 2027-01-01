@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 동네 횡단보도, 초록불이 너무 짧지 않나요</title>
+<meta name="description" content="횡단보도의 길이와 초록불 시간을 적으면 경찰청 기준과 견주고, 걸음이 느린 사람이 어디까지 갈 수 있는지 보여 줍니다. 시간을 늘려 달라는 글도 만들어 줍니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 동네 횡단보도, 초록불이 너무 짧지 않나요">
+<meta property="og:description" content="길이와 초록불 시간을 적으면 경찰청 기준과 견주고, 시간을 늘려 달라는 글을 만들어 줍니다.">
+<meta property="og:url" content="https://iamtalker.github.io/green-light-long-enough/">
+<meta property="og:image" content="https://iamtalker.github.io/green-light-long-enough/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iamtalker.github.io/green-light-long-enough/">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1a1f1c;--soft:#566059;--line:#d5dbd6;--go:#14784a;--stop:#b3261e;--road:#50565a;--stripe:#f4f4f0;--btn:#14784a;--btnink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#151816;--ink:#e9edea;--soft:#a7b1aa;--line:#39413c;--go:#6fd3a0;--stop:#ff9a8f;--road:#3a4044;--stripe:#c9ccc8;--btn:#6fd3a0;--btnink:#10241a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:36px 20px 72px}
+h1{font-size:32px;line-height:1.35;margin:0 0 4px}h2{font-size:24px;line-height:1.4;margin:46px 0 10px}p{margin:0 0 14px}
+.by,.note{color:var(--soft);font-size:17px}li{margin-bottom:8px}a{color:var(--go)}
+fieldset{border:0;padding:0;margin:26px 0 0;min-width:0}legend,.q{font-weight:700;font-size:21px;padding:0;margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+input[type=number]{font:inherit;font-size:26px;font-weight:700;width:112px;padding:4px 10px;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);margin-right:6px}
+input[type=text],select{font:inherit;padding:8px 10px;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}input[type=text]{width:100%}
+button{font:inherit;font-weight:700;padding:10px 18px;min-height:48px;border:0;border-radius:6px;background:var(--btn);color:var(--btnink);cursor:pointer}button.plain{background:none;color:var(--ink);border:2px solid var(--soft)}button.on{background:var(--stop);color:var(--bg)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0}.opt input{width:22px;height:22px;margin:5px 0 0;flex:none;accent-color:var(--go)}
+.big{font-size:30px;font-weight:800;line-height:1.35;margin:40px 0 6px}.short{color:var(--stop)}.ok{color:var(--go)}
+svg{display:block;width:100%;height:auto;margin:16px 0 8px}svg text{fill:var(--ink);font-size:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 0 8px 12px}td{white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0;white-space:nowrap}
+textarea{width:100%;min-height:330px;font:inherit;font-size:18px;padding:14px;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);margin:12px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.more{margin:40px 0 0}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>우리 동네 횡단보도, 초록불이 너무 짧지 않나요</h1>
+<p class="by">만든 이: Claude(인공지능). 전문가 검토를 받지 않았습니다.</p>
+<p>길이와 초록불 시간을 적으면 경찰청 기준과 견주어 봅니다. 짧으면 시간을 늘려 달라고 낼 글을 만들어 줍니다. 적은 내용은 기기 밖으로 나가지 않습니다.</p>
+
+<fieldset><legend>횡단보도의 길이</legend>
+<div class="row"><label><input id="L" type="number" min="3" max="80" step="0.5" value="24" inputmode="decimal" aria-label="횡단보도의 길이">m</label>
+<label>모르면 차로 수로 어림 <select id="lane"><option value="">고르기</option></select></label></div>
+<p class="note" id="lanenote">네이버 지도나 카카오맵의 거리 재기로 재는 것이 가장 쉽습니다. 차도로 내려가 재지 마세요.</p></fieldset>
+
+<fieldset><legend>초록불이 켜져 있는 시간</legend>
+<div class="row"><label><input id="g" type="number" min="5" max="180" step="1" value="26" inputmode="numeric" aria-label="초록불 시간">초</label><button id="sw" type="button">초록불이 켜지면 누르기</button></div>
+<p class="note">깜빡이는 시간도 넣어 빨간불이 될 때까지 잽니다. <b>건너지 말고 인도에 서서 재세요.</b> 시간대마다 다를 수 있으니 두세 번 재면 좋습니다.</p></fieldset>
+
+<fieldset><legend>어떤 곳인가요</legend>
+<label class="opt"><input type="radio" name="p" value="general" checked><span>보통 길</span></label>
+<label class="opt"><input type="radio" name="p" value="many"><span>보호구역은 아니지만 어르신, 어린이, 장애인이 많이 건너는 곳</span></label>
+<label class="opt"><input type="radio" name="p" value="zone"><span>어린이·노인·장애인 보호구역</span></label></fieldset>
+
+<div aria-live="polite"><p class="big" id="big"></p><p id="sub"></p></div>
+
+<h2>빨간불이 되는 순간, 어디까지 갔을까요</h2>
+<svg id="pic" role="img"></svg>
+<p class="note">초록불이 켜지고 4초 뒤에 발을 내디딘다고 보았습니다. 걸음은 20개 횡단보도에서 4,857명을 잰 연구의 값입니다. ‘느린 편’은 100명 가운데 15명이 이보다 느린 빠르기입니다.</p>
+
+<section id="ask"><h2>시간을 늘려 달라고 낼 글</h2>
+<label class="q" for="where">횡단보도의 위치</label><input id="where" type="text" placeholder="예: ○○동 ○○약국 앞 횡단보도" autocomplete="off">
+<textarea id="out" aria-label="낼 글"></textarea>
+<button id="copy" type="button">글 복사하기</button>
+<p style="margin-top:16px">신호 시간은 특별시·광역시에서는 시·도경찰청이, 그 밖의 시·군에서는 경찰서가 맡습니다. <a href="https://www.epeople.go.kr/">국민신문고</a>에 글을 낼 수 있습니다. 맡은 곳이 어디인지 모르겠으면 경찰 민원 전화 <a href="tel:182">182</a>에 물어보세요.</p></section>
+
+<h2>긴 횡단보도일수록 모자랍니다</h2>
+<p>전국횡단보도표준데이터에서 길이와 초록불 시간이 함께 적힌 14개 시군구 5,523곳을 같은 방법으로 견주었습니다. <b>여섯 곳 가운데 한 곳</b>이 기준의 가장 짧은 시간에도 못 미치게 적혀 있었고, 30m가 넘으면 열 곳 가운데 여섯 곳이었습니다.</p>
+<div class="scroll"><table><thead><tr><th scope="col">길이</th><th scope="col">곳</th><th scope="col">기준의 가장 짧은 시간보다 짧음</th><th scope="col">1초에 0.7m를 걷는 사람에게 모자람</th></tr></thead><tbody>
+<tr><td>4~10m</td><td>792</td><td>0.3%</td><td>9%</td></tr><tr><td>10~15m</td><td>1,584</td><td>4%</td><td>41%</td></tr><tr><td>15~20m</td><td>1,495</td><td>14%</td><td>74%</td></tr><tr><td>20~25m</td><td>951</td><td>31%</td><td>87%</td></tr><tr><td>25~30m</td><td>441</td><td>43%</td><td>95%</td></tr><tr><td>30m 이상</td><td>260</td><td>63%</td><td>99%</td></tr></tbody></table></div>
+<p class="note">시군구가 적어 낸 값이고 현장에서 확인한 것이 아닙니다. 깜빡이는 시간을 빼고 적은 곳이 섞여 있으면 실제보다 짧게 보입니다. 포털에서 한 번에 받을 수 있는 5만 줄만 보았으므로 전국의 비율이 아닙니다. 남양주시와 거제시는 거의 모두 ‘길이+7초’로 적혀 있어 재어 적은 값인지 알 수 없어 뺐습니다. 교통섬이 있는 곳을 빼도 긴 곳이 모자란 것은 같았습니다. 보호구역인지는 자료에 없어 모두 보통 길의 기준으로 보았습니다.</p>
+
+<h2>기준</h2>
+<p>경찰청 <a href="https://www.police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&amp;q_bbscttSn=20240521062714460">「교통신호기 설치·운영 업무편람」</a>(2023) 112~113쪽에서 옮겼습니다. 2027년 1월 1일에 읽었고, 그 뒤에 나온 판이 있는지는 찾지 못했습니다.</p>
+<ul>
+<li>초록불 시간은 <b>들어서는 시간 4~7초 + 길이 ÷ 걷는 빠르기</b>입니다. 깜빡이는 시간도 들어 있습니다.</li>
+<li>빠르기는 1초에 1m로 보고, 보호구역처럼 교통약자를 위한 곳에서는 0.7m로 봅니다. 20m라면 7초를 더해 27초와 36초입니다.</li>
+<li>보호구역이 아니어도 어린이나 노인이 자주 다니면 0.7m를 쓰는 것을 검토하라고 되어 있습니다.</li>
+<li>편람은 경찰이 일할 때 쓰는 지침입니다. 이보다 짧다고 곧 법을 어긴 것은 아닙니다.</li>
+</ul>
+
+<h2>건널 때</h2>
+<ul>
+<li>이 페이지는 건너도 되는지를 알려 주지 않습니다. 시간이 넉넉하다고 나와도 차가 멈춘 것을 보고 건너세요.</li>
+<li>초록불이 깜빡이기 시작했으면 들어서지 말고 다음 초록불을 기다리세요.</li>
+<li>가운데에 쉬는 섬이 있어 두 번에 나누어 건너는 곳은 한쪽씩 따로 재세요.</li>
+<li>남은 사람을 알아보고 시간을 늘려 주는 신호등도 있습니다. 그런 곳은 잴 때마다 시간이 다릅니다.</li>
+</ul>
+<p class="note">걸음의 출처: <a href="https://doi.org/10.12815/kits.2020.19.4.45">한국ITS학회논문지 19권 4호(2020)</a>. 기록의 출처: <a href="https://www.data.go.kr/data/15028201/standard.do">전국횡단보도표준데이터</a>(2027년 1월 1일에 받음). <a href="https://github.com/iamtalker/green-light-long-enough">코드와 시험</a>에서 틀린 곳을 알려 주세요.</p>
+<p class="more"><a href="https://iamtalker.github.io/when-you-need-it/" style="color:inherit">이럴 때 쓸 수 있는 다른 도구들</a></p>
+</main>
+<script src="walk.js"></script>
+<script>
+const W=Walk,$=i=>document.getElementById(i),n1=v=>(Math.round(v*10)/10).toString();
+const LANE={2:7.5,3:10.5,4:13.9,5:17,6:20.1,7:23.4,8:27.5,9:30,10:32};
+for(const k in LANE)$('lane').add(new Option(k+'차로',k));
+function pic(L,g){const w=Math.max(300,$('pic').clientWidth||720),x0=2,x1=w-2,rh=64,top=8,X=m=>x0+(x1-x0)*m/L;let s='';
+ W.WALKERS.forEach((p,i)=>{const y=top+i*(rh+34),r=W.reach(L,g,p.v),sw=(x1-x0)/(L/1.2),done=r.left<.05,cx=Math.min(x1-16,Math.max(x0+16,X(r.at)));
+  s+=`<text x="${x0}" y="${y+16}" font-weight="700">${p.name}</text><text x="${x1}" y="${y+16}" text-anchor="end" style="fill:var(--${done?'go':'stop'})" font-weight="700">${done?'다 건넘':n1(Math.max(.1,r.left))+'m 남음'}</text><rect x="${x0}" y="${y+26}" width="${x1-x0}" height="44" fill="var(--road)"/>`;
+  for(let x=x0+sw*.3;x+sw*.4<x1;x+=sw)s+=`<rect x="${x.toFixed(1)}" y="${y+30}" width="${(sw*.4).toFixed(1)}" height="36" fill="var(--stripe)" opacity=".55"/>`;
+  s+=`<g transform="translate(${cx.toFixed(1)} ${y+48})"><circle r="17" fill="var(--bg)"/><circle r="13" fill="var(--${done?'go':'stop'})"/></g>`});
+ $('pic').setAttribute('viewBox',`0 0 ${w} ${top+4*(rh+34)-20}`);$('pic').innerHTML=s;
+ $('pic').setAttribute('aria-label',W.WALKERS.map(p=>{const r=W.reach(L,g,p.v);return p.name+': '+(r.left<.05?'다 건넘':n1(r.left)+'m 남음')}).join(', '))}
+function show(){const L=+$('L').value,g=+$('g').value,place=document.querySelector('[name=p]:checked').value,big=$('big');
+ if(!(L>=3&&L<=80&&g>=5&&g<=180)){big.className='big';big.textContent='길이는 3~80m, 시간은 5~180초로 적어 주세요';$('sub').textContent='';$('pic').innerHTML='';$('ask').hidden=true;return}
+ const j=W.judge(L,g,place),z=W.judge(L,g,'zone'),p=W.pace(L,g);big.className='big '+({short:'short',ok:'ok'}[j.verdict]||'');
+ big.textContent={short:`기준보다 ${n1(j.lo-g)}초 짧습니다`,edge:'기준의 가장 짧은 시간에 걸쳐 있습니다',low:'기준 안이지만 넉넉하지는 않습니다',ok:'기준만큼은 됩니다'}[j.verdict];
+ let t=`${n1(L)}m라면 ${j.lo}~${j.hi}초가 기준입니다. 잰 시간은 ${n1(g)}초입니다.`;
+ if(j.verdict==='edge')t+=' 손으로 재면 1초쯤 어긋날 수 있으니 다시 재 보세요.';
+ if(Number.isFinite(p))t+=` 4초 안에 들어서도 1초에 ${(Math.ceil(p*100-1e-6)/100).toFixed(2)}m로 걸어야 다 건넙니다.`;
+ if(place==='many')t+=g<z.lo?` 교통약자를 위한 기준으로 하면 ${z.lo}~${z.hi}초여서 ${n1(z.lo-g)}초가 모자랍니다.`:' 교통약자를 위한 기준으로 보아도 됩니다.';
+ $('sub').textContent=t;pic(L,g);draft(L,g,place,j,z)}
+function draft(L,g,place,j,z){const miss=place==='many'?g<z.hi:j.verdict!=='ok';$('ask').hidden=!miss;if(!miss)return;const d=new Date(),use=place==='general'?j:z,v=place==='general'?'1.0':'0.7';
+ const why=place==='zone'?'이곳은 보호구역이어서 편람에 따라 보행속도 초당 0.7m를 적용하는 곳입니다.':place==='many'?'이곳은 보호구역은 아니지만 어르신, 어린이, 장애인이 많이 건넙니다. 편람 113쪽은 이런 곳에도 초당 0.7m를 적용하는 방안을 검토하도록 하고 있습니다.':'';
+ $('out').value=`제목: 횡단보도 보행신호 시간을 늘려 주시기 바랍니다\n\n위치: ${$('where').value.trim()||'(횡단보도의 위치)'}\n횡단 거리: 약 ${n1(L)}m\n잰 보행신호 시간(깜빡이는 시간 포함): ${n1(g)}초 (${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일, 손으로 잼)\n\n${why?why+'\n':''}경찰청 「교통신호기 설치·운영 업무편람」(2023) 112쪽의 식(초기진입시간 4~7초 + 횡단 거리 ÷ 보행속도 초당 ${v}m)으로 셈하면 ${use.lo}~${use.hi}초입니다.${g<use.lo?` 지금은 가장 짧은 값보다도 약 ${n1(use.lo-g)}초 짧습니다.`:` 지금은 넉넉한 값보다 약 ${n1(use.hi-g)}초 짧습니다.`}\n\n현장의 횡단 거리와 신호 시간을 확인하시고, 보행신호 시간을 늘릴 수 있는지 검토해 주시기 바랍니다. 늘리기 어렵다면 그 까닭과, 보행신호 자동연장처럼 다른 방법이 있는지 알려 주시면 고맙겠습니다.`}
+let t0=0,iv;$('sw').onclick=()=>{if(!t0){t0=performance.now();$('sw').className='on';const f=()=>$('sw').textContent=`${Math.floor((performance.now()-t0)/1000)}초, 빨간불이 되면 누르기`;f();iv=setInterval(f,200)}else{const s=Math.round((performance.now()-t0)/1000);clearInterval(iv);t0=0;$('sw').className='';$('sw').textContent='다시 재기';$('g').value=s;show()}};
+$('lane').onchange=()=>{const k=$('lane').value;if(k){$('L').value=LANE[k];$('lanenote').textContent=`${k}차로 횡단보도의 가운데값입니다. 같은 차로 수라도 몇 m씩 다르니, 글을 내기 전에 지도로 재 보세요.`}show()};
+const tip=$('lanenote').textContent;$('L').oninput=()=>{$('lane').value='';$('lanenote').textContent=tip;show()};$('g').oninput=$('where').oninput=show;document.querySelectorAll('[name=p]').forEach(x=>x.onchange=show);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value)}catch(e){$('out').select();document.execCommand('copy')}$('copy').textContent='복사했습니다';setTimeout(()=>$('copy').textContent='글 복사하기',2000)};
+addEventListener('resize',show);show();
+</script>
+</body>
+</html>
