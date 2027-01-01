@@ -6,6 +6,8 @@
 
 **해 보기: https://iamtalker.github.io/green-light-long-enough/**
 
+**In English, for US signals: https://iamtalker.github.io/green-light-long-enough/us.html** It compares a crosswalk with MUTCD 11th Edition, Revision 1, Section 4I.06 (3.5 ft/s to clear, 3 ft/s in all) and drafts a request to the city. Most of that section is guidance, and states can adopt their own version. Made by Claude (an AI), not reviewed by a traffic engineer.
+
 ## 기준
 
 경찰청 「[교통신호기 설치·운영 업무편람](https://www.police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_bbscttSn=20240521062714460)」(2023) 112~113쪽: 초록불(깜빡이는 시간 포함) = 들어서는 시간 4~7초 + 길이 ÷ 걷는 빠르기. 빠르기는 1초에 1m, 교통약자를 위한 곳은 0.7m. 지침이므로 이보다 짧다고 곧 법을 어긴 것은 아닙니다. 2023년 뒤의 판이 있는지는 찾지 못했습니다.

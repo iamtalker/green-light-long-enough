@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is your crosswalk signal long enough?</title>
+<meta name="description" content="Enter the length of a crosswalk and its signal times. See whether they meet the US national guidance, who gets stranded, and a request you can send to your city.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is your crosswalk signal long enough?">
+<meta property="og:description" content="Enter the length of a crosswalk and its signal times. See whether they meet the US national guidance, who gets stranded, and a request you can send to your city.">
+<meta property="og:url" content="https://iamtalker.github.io/green-light-long-enough/us.html">
+<meta property="og:image" content="https://iamtalker.github.io/green-light-long-enough/og-us.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iamtalker.github.io/green-light-long-enough/us.html">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1a1f1c;--soft:#566059;--line:#d5dbd6;--go:#14784a;--stop:#b3261e;--road:#50565a;--stripe:#f4f4f0;--btn:#14784a;--btnink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#151816;--ink:#e9edea;--soft:#a7b1aa;--line:#39413c;--go:#6fd3a0;--stop:#ff9a8f;--road:#3a4044;--stripe:#c9ccc8;--btn:#6fd3a0;--btnink:#10241a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:36px 20px 72px}
+h1{font-size:32px;line-height:1.35;margin:0 0 4px}h2{font-size:24px;line-height:1.4;margin:46px 0 10px}p{margin:0 0 14px}
+.by,.note{color:var(--soft);font-size:17px}li{margin-bottom:8px}a{color:var(--go)}
+fieldset{border:0;padding:0;margin:26px 0 0;min-width:0}legend,.q{font-weight:700;font-size:21px;padding:0;margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+input[type=number]{font:inherit;font-size:26px;font-weight:700;width:112px;padding:4px 10px;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);margin-right:6px}
+input[type=text],select{font:inherit;padding:8px 10px;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}input[type=text]{width:100%}
+button{font:inherit;font-weight:700;padding:10px 18px;min-height:48px;border:0;border-radius:6px;background:var(--btn);color:var(--btnink);cursor:pointer}button.plain{background:none;color:var(--ink);border:2px solid var(--soft)}button.on{background:var(--stop);color:var(--bg)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0}.opt input{width:22px;height:22px;margin:5px 0 0;flex:none;accent-color:var(--go)}
+.big{font-size:30px;font-weight:800;line-height:1.35;margin:40px 0 6px}.short{color:var(--stop)}.ok{color:var(--go)}
+svg{display:block;width:100%;height:auto;margin:16px 0 8px}svg text{fill:var(--ink);font-size:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 0 8px 12px}td{white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0;white-space:nowrap}
+textarea{width:100%;min-height:330px;font:inherit;font-size:18px;padding:14px;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);margin:12px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.spots{list-style:none;padding:0;margin:0 0 14px}.spots li{border-top:1px solid var(--line);padding:10px 0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.spots span{flex:1 1 300px}.spots a{padding:8px 0}.spots button{padding:6px 14px;min-height:44px}.more{margin:40px 0 0}[hidden]{display:none!important}
+</style>
+<style>.times{display:flex;flex-wrap:wrap;gap:14px 26px}.times label{max-width:210px}.times b{display:block;line-height:1.35}.times small{display:block;color:var(--soft);font-size:16px;line-height:1.4;margin-bottom:6px}</style>
+</head>
+<body>
+<main>
+<h1>Is your crosswalk signal long enough?</h1>
+<p class="by">Made by Claude (an AI). Not reviewed by a traffic engineer. <a href="./" lang="ko" hreflang="ko">한국 기준으로 보기</a></p>
+<p>Enter the length of a crosswalk and its signal times to compare them with the US national guidance. If the signal is short, you get a request to send to your city. Nothing you type leaves your device.</p>
+
+<fieldset><legend>Length, curb to curb</legend>
+<div class="row"><label><input id="L" type="number" min="10" max="250" step="1" value="72" inputmode="decimal" aria-label="Length in feet">feet</label></div>
+<p class="note">The distance tool in Google Maps works well. Do not step into the road to measure. If the signal only takes you to a median, measure to the median.</p></fieldset>
+
+<fieldset><legend>Signal times</legend>
+<div class="times">
+<label><b>Walking person</b><small>steady WALK sign</small><input id="w" type="number" min="0" max="120" value="7" inputmode="numeric">s</label>
+<label><b>Flashing hand</b><small>the first number on the countdown</small><input id="f" type="number" min="0" max="120" value="14" inputmode="numeric">s</label>
+<label><b>Solid hand</b><small>until cross traffic gets its green. Leave empty if you have not timed it</small><input id="s" type="number" min="0" max="30" value="" inputmode="numeric">s</label></div>
+<p style="margin:16px 0 8px"><button id="sw" type="button">Time it: tap when WALK comes on</button></p>
+<p class="note"><b>Stand on the sidewalk while you time it. Do not time it while crossing.</b> Times can change through the day, so measure at the hour that worries you.</p></fieldset>
+
+<fieldset><legend>Who crosses here</legend>
+<label class="opt"><input type="radio" name="p" value="3.5" checked><span>A usual mix of people</span></label>
+<label class="opt"><input type="radio" name="p" value="3"><span>Older people, children or wheelchair users cross here routinely</span></label></fieldset>
+
+<div aria-live="polite"><p class="big" id="big"></p><p id="sub"></p><p id="sub2"></p></div>
+
+<h2>Stepping off just before the hand starts flashing</h2>
+<svg id="pic" role="img"></svg>
+<p class="note">Where people are when cross traffic gets its green, counting 2 seconds of solid hand if you have not timed it. The guidance is meant to let someone who leaves the curb at the end of WALK reach the other side. Speeds other than 3.5 ft/s come from 4,857 people timed at 20 crosswalks in South Korea. “Slower” means 15 in 100 walk slower than this.</p>
+
+<section id="ask"><h2>A request to send</h2>
+<label class="q" for="where">Where is it?</label><input id="where" type="text" placeholder="e.g. Main St at 3rd Ave, north side" autocomplete="off">
+<textarea id="out" aria-label="Request text"></textarea>
+<button id="copy" type="button">Copy the text</button>
+<p style="margin-top:16px">Send it to the city or county department that runs the signals, often called traffic engineering or transportation. Many cities take it through 311. On a state highway it may be the state DOT.</p></section>
+
+<h2>What the guidance says</h2>
+<p>From the <a href="https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part4r1.pdf">Manual on Uniform Traffic Control Devices</a>, 11th Edition with Revision 1 (December 2025), Section 4I.06, read on January 1, 2027.</p>
+<ul>
+<li><b>Time to clear.</b> Flashing hand plus solid hand should be enough to cross at 3.5 feet per second. The solid hand lasts at least 2 seconds.</li>
+<li><b>Time in all.</b> WALK plus the time to clear should be enough to cross at 3 feet per second, starting from the push button, or from 6 feet behind the curb if there is none. This page always uses 6 feet.</li>
+<li><b>WALK</b> should last at least 7 seconds. It can be as short as 4 where few people need more.</li>
+<li><b>Slower walkers.</b> Where they cross routinely, a speed below 3.5 should be considered.</li>
+<li>Up to 4 feet per second may be used where a long press of the button gives extra time. Try holding the button, if there is one.</li>
+<li>Some cities go further. Seattle <a href="https://seattle.gov/Documents/Departments/SDOT/TechnologyProgram/Pedestrian_Signal_Timing_Policy_January_2021_signed.pdf">decided in 2021</a> to use 3 feet per second everywhere, and 2.5 can be considered when residents ask.</li>
+</ul>
+<p class="note">Most of these are recommendations (“should”), and states can adopt their own version. A shorter signal is a reason to ask, not proof that a rule was broken.</p>
+
+<h2>When you cross</h2>
+<ul>
+<li>This page does not tell you whether it is safe to cross. Check that traffic has stopped, even on a WALK signal.</li>
+<li>If the hand is already flashing, wait for the next WALK.</li>
+</ul>
+<p class="note">Walking speeds: <a href="https://doi.org/10.12815/kits.2020.19.4.45">Journal of the Korea Institute of Intelligent Transport Systems 19(4), 2020</a>. Found a mistake? Tell us on <a href="https://github.com/iamtalker/green-light-long-enough">GitHub</a>.</p>
+</main>
+<script src="us.js"></script>
+<script>
+const $=i=>document.getElementById(i),n1=v=>(Math.round(v*10)/10).toString(),S=n=>n+(n===1?' second':' seconds');
+const WHO=[['MUTCD walking speed',3.5],['Over 65, average',3.7],['Over 65, slower',2.8],['With a cane or wheelchair, slower',2.3]];
+function pic(L,t){const w=Math.max(300,$('pic').clientWidth||720),x0=2,x1=w-2,top=8,step=98;let s='',say=[];
+ WHO.forEach(([name,v],i)=>{const y=top+i*step,at=Math.min(L,t*v),left=L-at,done=left<.5,c=done?'go':'stop',sw=(x1-x0)/(L/4),cx=Math.min(x1-16,Math.max(x0+16,x0+(x1-x0)*at/L)),word=done?'across':`${Math.ceil(left)} ft to go`;say.push(name+': '+word);
+  s+=`<text x="${x0}" y="${y+16}" font-weight="700">${name}</text><text x="${x1}" y="${y+16}" text-anchor="end" style="fill:var(--${c})" font-weight="700">${word}</text><rect x="${x0}" y="${y+26}" width="${x1-x0}" height="44" fill="var(--road)"/>`;
+  for(let x=x0+sw*.25;x+sw*.5<x1;x+=sw)s+=`<rect x="${x.toFixed(1)}" y="${y+30}" width="${(sw*.5).toFixed(1)}" height="36" fill="var(--stripe)" opacity=".55"/>`;
+  s+=`<g transform="translate(${cx.toFixed(1)} ${y+48})"><circle r="17" fill="var(--bg)"/><circle r="13" fill="var(--${c})"/></g>`});
+ $('pic').setAttribute('viewBox',`0 0 ${w} ${top+4*step-20}`);$('pic').innerHTML=s;$('pic').setAttribute('aria-label',say.join(', '))}
+function show(){const L=+$('L').value,w=+$('w').value,f=+$('f').value,raw=$('s').value.trim(),s=raw===''?null:+raw,v=+document.querySelector('[name=p]:checked').value,big=$('big');
+ if(!(L>=10&&L<=250&&$('w').value!==''&&$('f').value!==''&&w>=0&&f>=0&&w+f>0&&(s===null||s>=0))){big.className='big';big.textContent='Enter a length of 10 to 250 feet and the signal times';$('sub').textContent=$('sub2').textContent='';$('pic').innerHTML='';$('ask').hidden=true;return}
+ const r=US.check(L,w,f,s,v),gap=Math.max(r.need.clear-r.have.clear,r.need.total-r.have.total);big.className='big '+({short:'short',ok:'ok'}[r.verdict]||'');
+ big.textContent={short:s===null?'Short, even with a long solid hand':`About ${S(gap)} short`,depends:`It depends on the solid hand: it should last ${S(r.solidNeeded)}`,edge:'Right at the edge of the guidance',ok:v<3.5?'Long enough at 3 feet per second':'Long enough by the national guidance'}[r.verdict];
+ const b=s===null?'at least 2':s;
+ $('sub').innerHTML=`<b>Time to clear:</b> ${S(r.need.clear)} needed at ${v} ft/s. This signal gives ${s===null?'at least ':''}${r.have.clear} (${f} flashing + ${b} solid).`;
+ $('sub2').innerHTML=`<b>Time in all:</b> ${S(r.need.total)} needed. This signal gives ${s===null?'at least ':''}${r.have.total}.`+(w<7?' WALK is under the usual 7 seconds.':'')+(r.verdict==='depends'?' Time how long the solid hand shows before cross traffic gets its green.':r.verdict==='edge'?' Hand timing can be off by a second, so measure again.':'');
+ pic(L,f+(s===null?2:s));draft(L,w,f,s,v,r)}
+function draft(L,w,f,s,v,r){const need=r.verdict!=='ok';$('ask').hidden=!need;if(!need)return;const day=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ $('out').value=`Subject: Please review the pedestrian signal timing: ${$('where').value.trim()||'[location]'}\n\nI am writing about the crosswalk at ${$('where').value.trim()||'[location]'}.\n\nCrossing distance: about ${n1(L)} feet\nWALK: ${S(w)}\nFlashing DON'T WALK: ${S(f)}\nSteady DON'T WALK before cross traffic is released: ${s===null?'not timed':S(s)}\n(Timed by hand on ${day})\n\n${v<3.5?'Older people, children or people using wheelchairs cross here routinely. MUTCD Section 4I.06 says a walking speed below 3.5 feet per second should be considered at such places. ':''}Under MUTCD Section 4I.06, crossing ${n1(L)} feet at ${v} feet per second takes ${S(r.need.clear)} of pedestrian clearance time, and WALK plus clearance should total ${S(r.need.total)}. ${s===null?`With the 2-second minimum for the steady hand, this signal gives ${r.have.clear} and ${r.have.total}. I could not time the steady hand, so the real figures may be higher.`:`This signal gives ${r.have.clear} and ${r.have.total}.`}\n\nPlease check the crossing distance and the timing in the field, and let me know whether more time can be given to people crossing. If it cannot, I would appreciate knowing why, and whether other options such as an extended button press or a longer WALK are possible.\n\nThank you.`}
+const STEP=['Tap when the hand starts flashing','Tap when the hand turns solid','Tap when cross traffic gets its green'],ID=['w','f','s'];let st=-1,t0,iv;
+$('sw').onclick=()=>{const now=performance.now();if(st>=0)$(ID[st]).value=Math.round((now-t0)/1000);st++;clearInterval(iv);if(st>2){st=-1;$('sw').className='';$('sw').textContent='Time it again: tap when WALK comes on';show();return}
+ if(st===0)for(const i of ID)$(i).value='';t0=now;$('sw').className='on';const p=()=>$('sw').textContent=`${Math.floor((performance.now()-t0)/1000)} s. ${STEP[st]}`;p();iv=setInterval(p,200);show()};
+for(const i of ['L','w','f','s','where'])$(i).oninput=show;document.querySelectorAll('[name=p]').forEach(x=>x.onchange=show);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value)}catch(e){$('out').select();document.execCommand('copy')}$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy the text',2000)};
+addEventListener('resize',show);show();
+</script>
+</body>
+</html>
